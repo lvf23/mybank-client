@@ -1,4 +1,6 @@
 "use client";
+import { Link } from "react-router";
+
 import { IconPlus } from "@tabler/icons-react";
 import { IconChevronDown } from "@tabler/icons-react";
 
@@ -26,8 +28,12 @@ export function CreateDropdown() {
                 }
             />
             <DropdownMenuContent>
-                <DropdownMenuItem>Expenses</DropdownMenuItem>
-                <DropdownMenuItem>Income</DropdownMenuItem>
+                <DropdownMenuItem>
+                    <Link to="/expenses">Expenses</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                    <Link to="/income">Income</Link>
+                </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
     );
