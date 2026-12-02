@@ -1,8 +1,19 @@
+import { IconPlus } from "@tabler/icons-react";
+
+import { Button } from "@/components/ui/button";
+
+import PageHeader from "@/components/page/header";
+
 export default function Expenses() {
     return (
-        <>
-            <h1>Expenses</h1>
-            <p>Welcome to the expenses page!</p>
-        </>
+        <div className="expenses-view">
+            <PageHeader>
+                <h1>Expenses</h1>
+                <Button>
+                    <IconPlus />
+                    Add Expense
+                </Button>
+            </PageHeader>
+        </div>
     );
 }
