@@ -1,7 +1,7 @@
 import "@/styles/components/app/header/header.css";
 
 import logo from "@/assets/react.svg";
-import { CreateDropdown } from "@/components/create-dropdown";
+import { AppHeaderCreateDropdown } from "@/components/app/header/create-dropdown";
 
 export default function AppHeader() {
     return (
@@ -10,7 +10,7 @@ export default function AppHeader() {
                 <img src={logo} alt="" />
                 <span>MyBank</span>
             </a>
-            <CreateDropdown />
+            <AppHeaderCreateDropdown />
         </header>
     );
 }

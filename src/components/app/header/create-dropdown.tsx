@@ -15,7 +15,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function CreateDropdown() {
+export function AppHeaderCreateDropdown() {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger
