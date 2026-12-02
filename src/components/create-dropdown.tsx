@@ -32,7 +32,8 @@ export function CreateDropdown() {
                     <Link to="/expenses">Expenses</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                    <Link to="/income">Income</Link>
+                    {/* <Link to="/income">Income</Link> */}
+                    Income
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
