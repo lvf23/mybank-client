@@ -26,16 +26,8 @@ export function CreateDropdown() {
                 }
             />
             <DropdownMenuContent>
-                <DropdownMenuGroup>
-                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                    <DropdownMenuItem>Profile</DropdownMenuItem>
-                    <DropdownMenuItem>Billing</DropdownMenuItem>
-                    <DropdownMenuItem>Settings</DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>GitHub</DropdownMenuItem>
-                <DropdownMenuItem>Support</DropdownMenuItem>
-                <DropdownMenuItem disabled>API</DropdownMenuItem>
+                <DropdownMenuItem>Expenses</DropdownMenuItem>
+                <DropdownMenuItem>Income</DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
     );
