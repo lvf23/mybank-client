@@ -1,4 +1,4 @@
-import "@/styles/components/app-header.css";
+import "@/styles/components/app/header.css";
 
 import logo from "@/assets/react.svg";
 import { CreateDropdown } from "@/components/create-dropdown";

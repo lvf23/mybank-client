@@ -1,4 +1,4 @@
-import "@/styles/components/app-main.css";
+import "@/styles/components/app/main.css";
 
 interface MainProps {
     children: React.ReactNode;
