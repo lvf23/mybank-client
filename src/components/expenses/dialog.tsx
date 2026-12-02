@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -12,8 +14,22 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 
 import { type DialogMode } from "@/types/dialog-mode";
+import { type ExpenseFormData } from "@/types/form-data/expense";
+
+import {
+    createInputChangeHandler,
+    createSelectChangeHandler,
+} from "@/utils/form-handlers";
 
 interface ExpensesDialogProps {
     open: boolean;
@@ -26,6 +42,23 @@ export default function ExpensesDialog({
     mode,
     onOpenChange,
 }: ExpensesDialogProps) {
+    const [formData, setFormData] = useState<ExpenseFormData>({
+        name: "",
+        type: "",
+    });
+
+    const handleInputChange =
+        createInputChangeHandler<ExpenseFormData>(setFormData);
+
+    const handleSelectChange =
+        createSelectChangeHandler<ExpenseFormData>(setFormData);
+
+    const expenseTypesItems = [
+        { label: "Daily", value: "daily" },
+        { label: "Monthly", value: "monthly" },
+        { label: "Yearly", value: "yearly" },
+    ];
+
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <form>
@@ -42,20 +75,37 @@ export default function ExpensesDialog({
                     </DialogHeader>
                     <FieldGroup>
                         <Field>
-                            <Label htmlFor="name-1">Name</Label>
+                            <Label htmlFor="expense-name">Name</Label>
                             <Input
-                                id="name-1"
+                                id="expense-name"
                                 name="name"
-                                defaultValue="Pedro Duarte"
+                                value={formData.name}
+                                onChange={handleInputChange}
                             />
                         </Field>
                         <Field>
-                            <Label htmlFor="username-1">Username</Label>
-                            <Input
-                                id="username-1"
-                                name="username"
-                                defaultValue="@peduarte"
-                            />
+                            <Label htmlFor="expense-type">Type</Label>
+                            <Select
+                                items={expenseTypesItems}
+                                value={formData.type}
+                                onValueChange={handleSelectChange("type")}
+                            >
+                                <SelectTrigger className="w-[180px]">
+                                    <SelectValue placeholder="Select expense type" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectGroup>
+                                        {expenseTypesItems.map((item) => (
+                                            <SelectItem
+                                                key={item.value}
+                                                value={item.value}
+                                            >
+                                                {item.label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
                         </Field>
                     </FieldGroup>
                     <DialogFooter>
