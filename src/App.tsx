@@ -1,12 +1,12 @@
 import { Outlet } from "react-router";
 
-import Header from "@/components/header";
+import AppHeader from "@/components/app-header";
 import Main from "@/components/main";
 
 export function App() {
     return (
         <>
-            <Header />
+            <AppHeader />
             <Main>
                 <Outlet />
             </Main>

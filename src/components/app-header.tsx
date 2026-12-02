@@ -1,11 +1,11 @@
-import "@/styles/components/header.css";
+import "@/styles/components/app-header.css";
 
 import logo from "@/assets/react.svg";
 import { CreateDropdown } from "@/components/create-dropdown";
 
-export default function Header() {
+export default function AppHeader() {
     return (
-        <header>
+        <header className="app-header">
             <a href="/" className="logo">
                 <img src={logo} alt="" />
                 <span>MyBank</span>
