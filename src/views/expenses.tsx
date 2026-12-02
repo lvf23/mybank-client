@@ -14,6 +14,9 @@ export default function Expenses() {
                     Add Expense
                 </Button>
             </PageHeader>
+            <div>
+                <p>No expenses found.</p>
+            </div>
         </div>
     );
 }
