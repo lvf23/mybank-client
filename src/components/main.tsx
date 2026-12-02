@@ -1,10 +1,9 @@
 import "@/styles/components/main.css";
 
-export default function Main() {
-    return (
-        <main>
-            <h1>Welcome to MyBank</h1>
-            <p>Your trusted banking partner.</p>
-        </main>
-    );
+interface MainProps {
+    children: React.ReactNode;
+}
+
+export default function Main({ children }: MainProps) {
+    return <main>{children}</main>;
 }
