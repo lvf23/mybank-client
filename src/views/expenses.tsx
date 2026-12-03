@@ -1,6 +1,7 @@
 import { IconPlus } from "@tabler/icons-react";
 
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
 
 import PageHeader from "@/components/page/header";
 
@@ -40,6 +41,12 @@ export default function Expenses() {
 
     function handleOnConfirm(expenseFormData: ExpenseFormData) {
         console.log({ expenseFormData });
+
+        toast.add({
+            title: "Expense saved",
+            description: `Expense has been saved successfully.`,
+            type: "success",
+        });
     }
 
     return (
