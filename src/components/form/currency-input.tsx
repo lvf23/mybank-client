@@ -1,4 +1,4 @@
-import { type ChangeEvent, useState } from "react";
+import { useState } from "react";
 
 import {
     InputGroup,
@@ -11,14 +11,16 @@ import { getCurrencySymbol, formatMoney } from "@/utils/money";
 
 interface CurrencyInputProps {
     id?: string;
+    name: string;
     value: number;
     currency?: string;
     placeholder?: string;
-    onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+    onChange: (value: string) => void;
 }
 
 export default function CurrencyInput({
     id,
+    name,
     placeholder,
     value,
     currency,
@@ -26,20 +28,16 @@ export default function CurrencyInput({
 }: CurrencyInputProps) {
     const [controlledValue, setControlledValue] = useState(value);
 
-    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-        console.log({ value: event.target.value, controlledValue });
-
-        onChange(event);
-    };
-
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+        event.preventDefault();
+
         let bufferValue = String(controlledValue);
 
         if (bufferValue === "0") {
             bufferValue = "";
         }
 
-        console.log({ key: event.key, bufferValue });
+        // console.log({ key: event.key, bufferValue });
 
         if (!/^[0-9]$/.test(event.key) && event.key !== "Backspace") {
             return;
@@ -56,6 +54,7 @@ export default function CurrencyInput({
         }
 
         setControlledValue(parseInt(bufferValue));
+        onChange(bufferValue);
     };
 
     const currencySymbol = getCurrencySymbol(currency);
@@ -69,12 +68,8 @@ export default function CurrencyInput({
                 value={displayValue}
                 onKeyDown={handleKeyDown}
             />
-            <input
-                type="hidden"
-                name={id}
-                value={controlledValue}
-                onChange={handleChange}
-            />
+
+            <input id={id} type="hidden" name={name} value={controlledValue} />
 
             {currencySymbol && (
                 <InputGroupAddon>
