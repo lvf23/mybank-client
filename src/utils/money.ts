@@ -1,17 +1,15 @@
-export function getCurrencySymbol(currency: string | undefined): string {
-    let currencySymbol = "";
-
-    switch (currency) {
-        case "USD":
-            currencySymbol = "$";
-            break;
-
-        case "BRL":
-            currencySymbol = "R$";
-            break;
+export function getCurrencySymbol(currency: string | undefined) {
+    if (!currency) {
+        return "";
     }
 
-    return currencySymbol;
+    return new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency,
+        currencyDisplay: "narrowSymbol",
+    })
+        .formatToParts(0)
+        .find((part) => part.type === "currency")?.value;
 }
 
 export function formatMoney(value: number | string): string {
