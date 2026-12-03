@@ -12,6 +12,8 @@ import { useState } from "react";
 
 import { type DialogMode } from "@/types/dialog-mode";
 
+import "@/styles/components/expenses/dialog.css";
+
 function getInitialExpenseFormData(): ExpenseFormData {
     return {
         name: "",

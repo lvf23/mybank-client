@@ -11,7 +11,12 @@ import {
     DialogTitle,
     // DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, FieldGroup } from "@/components/ui/field";
+import {
+    Field,
+    FieldGroup,
+    FieldTitle,
+    FieldContent,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -22,6 +27,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 
 import { type DialogMode } from "@/types/dialog-mode";
 import { type ExpenseFormData } from "@/types/form-data/expense";
@@ -131,7 +137,14 @@ export default function ExpensesDialog({
                             />
                         </Field>
                     </FieldGroup>
-                    <DialogFooter>
+                    <DialogFooter className="expenses-dialog-footer">
+                        <Field orientation="horizontal">
+                            <Checkbox id="reuse-form" />
+                            <FieldContent>
+                                <FieldTitle>Reuse form</FieldTitle>
+                            </FieldContent>
+                        </Field>
+
                         <DialogClose
                             render={<Button variant="outline">Cancel</Button>}
                         />
