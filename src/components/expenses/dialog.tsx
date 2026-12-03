@@ -9,7 +9,7 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-    DialogTrigger,
+    // DialogTrigger,
 } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -28,7 +28,7 @@ import { type ExpenseFormData } from "@/types/form-data/expense";
 
 import {
     createInputChangeHandler,
-    createCustomChangeHandler,
+    createCustomInputChangeHandler,
 } from "@/utils/form-handlers";
 
 import MoneyInput from "@/components/form/money-input";
@@ -53,8 +53,13 @@ export default function ExpensesDialog({
     const handleInputChange =
         createInputChangeHandler<ExpenseFormData>(setFormData);
 
-    const handleCustomChange =
-        createCustomChangeHandler<ExpenseFormData>(setFormData);
+    const handleInputCustomChange =
+        createCustomInputChangeHandler<ExpenseFormData>(setFormData);
+
+    const handleInputNumberChange = createCustomInputChangeHandler<
+        ExpenseFormData,
+        number
+    >(setFormData);
 
     const expenseTypesItems = [
         { label: "Daily", value: "daily" },
@@ -91,7 +96,7 @@ export default function ExpensesDialog({
                             <Select
                                 items={expenseTypesItems}
                                 value={formData.type}
-                                onValueChange={handleCustomChange("type")}
+                                onValueChange={handleInputCustomChange("type")}
                             >
                                 <SelectTrigger className="w-[180px]">
                                     <SelectValue placeholder="Select expense type" />
@@ -117,7 +122,7 @@ export default function ExpensesDialog({
                                 name="amount"
                                 value={formData.amount}
                                 currency="BRL"
-                                onChange={handleCustomChange("amount")}
+                                onChange={handleInputNumberChange("amount")}
                             />
                         </Field>
                     </FieldGroup>
