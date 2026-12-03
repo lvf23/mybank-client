@@ -55,6 +55,9 @@ export default function ExpensesDialog({
     onConfirm,
     data,
 }: ExpensesDialogProps) {
+    const [reuseForm, setReuseForm] = useState<boolean>(
+        mode === "add" ? true : false
+    );
     const [formData, setFormData] = useState<ExpenseFormData>(data);
 
     const handleInputChange =
@@ -76,7 +79,10 @@ export default function ExpensesDialog({
 
     function handleOnConfirm() {
         onConfirm(formData);
-        onOpenChange(false);
+
+        if (!reuseForm) {
+            onOpenChange(false);
+        }
     }
 
     return (
@@ -139,14 +145,20 @@ export default function ExpensesDialog({
                         </Field>
                     </FieldGroup>
                     <DialogFooter className="expenses-dialog-footer">
-                        <FieldLabel>
-                            <Field orientation="horizontal">
-                                <Checkbox id="reuse-form" />
-                                <FieldContent>
-                                    <FieldTitle>Reuse form</FieldTitle>
-                                </FieldContent>
-                            </Field>
-                        </FieldLabel>
+                        {mode === "add" && (
+                            <FieldLabel>
+                                <Field orientation="horizontal">
+                                    <Checkbox
+                                        id="reuse-form"
+                                        checked={reuseForm}
+                                        onCheckedChange={setReuseForm}
+                                    />
+                                    <FieldContent>
+                                        <FieldTitle>Reuse form</FieldTitle>
+                                    </FieldContent>
+                                </Field>
+                            </FieldLabel>
+                        )}
 
                         <DialogClose
                             render={<Button variant="outline">Cancel</Button>}
