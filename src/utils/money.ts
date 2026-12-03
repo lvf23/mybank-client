@@ -1,4 +1,4 @@
-export function getCurrencySymbol(currency: string): string {
+export function getCurrencySymbol(currency: string | undefined): string {
     let currencySymbol = "";
 
     switch (currency) {
