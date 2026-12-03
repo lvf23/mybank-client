@@ -32,9 +32,7 @@ export default function Expenses() {
     const [expensesDialogKey, setExpensesDialogKey] = useState(0);
 
     const openExpensesDialog = (mode: DialogMode, data: ExpenseFormData) => {
-        setExpensesDialogKey((prevKey) =>
-            prevKey >= Number.MAX_SAFE_INTEGER ? 0 : prevKey + 1
-        );
+        handleExpensesDialogKey();
 
         setExpensesDialogMode(mode);
         setExpensesDialogData(data);
@@ -49,6 +47,18 @@ export default function Expenses() {
             description: `Expense has been saved successfully.`,
             type: "success",
         });
+    }
+
+    function handleExpensesDialogKey() {
+        setExpensesDialogKey((prevKey) =>
+            prevKey >= Number.MAX_SAFE_INTEGER ? 0 : prevKey + 1
+        );
+    }
+
+    function handleClearData() {
+        handleExpensesDialogKey();
+
+        return getInitialExpenseFormData();
     }
 
     return (
@@ -71,6 +81,7 @@ export default function Expenses() {
                     mode={expensesDialogMode}
                     open={expensesDialogOpen}
                     data={expensesDialogData}
+                    clearData={handleClearData}
                     onOpenChange={setExpensesDialogOpen}
                     onConfirm={handleOnConfirm}
                 />

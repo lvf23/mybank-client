@@ -46,6 +46,7 @@ interface ExpensesDialogProps {
     data: ExpenseFormData;
     onOpenChange: (open: boolean) => void;
     onConfirm: (expenseFormData: ExpenseFormData) => void;
+    clearData: () => void;
 }
 
 export default function ExpensesDialog({
@@ -54,6 +55,7 @@ export default function ExpensesDialog({
     onOpenChange,
     onConfirm,
     data,
+    clearData,
 }: ExpensesDialogProps) {
     const [reuseForm, setReuseForm] = useState<boolean>(
         mode === "add" ? true : false
@@ -79,6 +81,7 @@ export default function ExpensesDialog({
 
     function handleOnConfirm() {
         onConfirm(formData);
+        setFormData(clearData());
 
         if (!reuseForm) {
             onOpenChange(false);
