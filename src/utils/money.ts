@@ -20,3 +20,7 @@ export function formatMoney(value: number) {
 
     return formatter.format(value / 100);
 }
+
+export function parseMoney(value: string) {
+    return Number(value.replace(/\D/g, ""));
+}
