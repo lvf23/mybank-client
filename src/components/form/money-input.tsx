@@ -48,6 +48,7 @@ export default function MoneyInput({
                 placeholder={placeholder}
                 value={displayValue}
                 onChange={handleChange}
+                inputMode="decimal"
             />
 
             {currencySymbol && (
