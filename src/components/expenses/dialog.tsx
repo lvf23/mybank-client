@@ -37,12 +37,14 @@ interface ExpensesDialogProps {
     open: boolean;
     mode: DialogMode;
     onOpenChange: (open: boolean) => void;
+    onConfirm: (expenseFormData: ExpenseFormData) => void;
 }
 
 export default function ExpensesDialog({
     open,
     mode,
     onOpenChange,
+    onConfirm,
 }: ExpensesDialogProps) {
     const [formData, setFormData] = useState<ExpenseFormData>({
         name: "",
@@ -66,6 +68,11 @@ export default function ExpensesDialog({
         { label: "Monthly", value: "monthly" },
         { label: "Yearly", value: "yearly" },
     ];
+
+    function handleOnConfirm() {
+        onConfirm(formData);
+        onOpenChange(false);
+    }
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -130,7 +137,9 @@ export default function ExpensesDialog({
                         <DialogClose
                             render={<Button variant="outline">Cancel</Button>}
                         />
-                        <Button type="submit">Confirm</Button>
+                        <Button type="submit" onClick={handleOnConfirm}>
+                            Confirm
+                        </Button>
                     </DialogFooter>
                 </DialogContent>
             </form>

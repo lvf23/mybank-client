@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/page/header";
 
 import ExpensesDialog from "@/components/expenses/dialog";
+import { type ExpenseFormData } from "@/types/form-data/expense";
 
 import { useState } from "react";
 
@@ -19,6 +20,10 @@ export default function Expenses() {
         setExpensesDialogMode(mode);
         setExpensesDialogOpen(true);
     };
+
+    function handleOnConfirm(expenseFormData: ExpenseFormData) {
+        console.log({ expenseFormData });
+    }
 
     return (
         <div className="expenses-view">
@@ -35,6 +40,7 @@ export default function Expenses() {
                     mode={expensesDialogMode}
                     open={expensesDialogOpen}
                     onOpenChange={setExpensesDialogOpen}
+                    onConfirm={handleOnConfirm}
                 />
             </div>
         </div>
