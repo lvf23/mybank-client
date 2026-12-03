@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ChangeEvent, useState } from "react";
 
 import {
     InputGroup,
@@ -7,7 +7,7 @@ import {
     InputGroupText,
 } from "@/components/ui/input-group";
 
-import { getCurrencySymbol, formatMoney } from "@/utils/money";
+import { getCurrencySymbol, formatMoney, parseMoney } from "@/utils/money";
 
 interface MoneyInputProps {
     id?: string;
@@ -15,7 +15,7 @@ interface MoneyInputProps {
     value: number;
     currency?: string;
     placeholder?: string;
-    onChange: (value: string) => void;
+    onChange: (value: number) => void;
 }
 
 export default function MoneyInput({
@@ -26,50 +26,29 @@ export default function MoneyInput({
     currency,
     onChange,
 }: MoneyInputProps) {
-    const [controlledValue, setControlledValue] = useState(value);
-
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-        event.preventDefault();
-
-        let bufferValue = String(controlledValue);
-
-        if (bufferValue === "0") {
-            bufferValue = "";
-        }
-
-        // console.log({ key: event.key, bufferValue });
-
-        if (!/^[0-9]$/.test(event.key) && event.key !== "Backspace") {
-            return;
-        }
-
-        if (event.key === "Backspace") {
-            bufferValue = bufferValue.slice(0, -1);
-
-            if (bufferValue === "") {
-                bufferValue = "0";
-            }
-        } else {
-            bufferValue += event.key;
-        }
-
-        setControlledValue(parseInt(bufferValue));
-        onChange(bufferValue);
-    };
+    const [rawValue, setRawValue] = useState(value);
 
     const currencySymbol = getCurrencySymbol(currency);
 
-    const displayValue = formatMoney(controlledValue);
+    const displayValue = formatMoney(rawValue);
+
+    function handleChange(event: ChangeEvent<HTMLInputElement>) {
+        const newValue = event.target.value;
+        const parsedValue = parseMoney(newValue);
+        setRawValue(parsedValue);
+        onChange(parsedValue);
+    }
 
     return (
         <InputGroup>
             <InputGroupInput
+                id={id}
+                name={name}
+                type="text"
                 placeholder={placeholder}
                 value={displayValue}
-                onKeyDown={handleKeyDown}
+                onChange={handleChange}
             />
-
-            <input id={id} type="hidden" name={name} value={controlledValue} />
 
             {currencySymbol && (
                 <InputGroupAddon>
