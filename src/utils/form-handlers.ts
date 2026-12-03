@@ -13,10 +13,10 @@ export function createInputChangeHandler<T>(
     };
 }
 
-export function createSelectChangeHandler<T>(
+export function createCustomChangeHandler<T>(
     formDataSetter: Dispatch<SetStateAction<T>>
 ) {
-    return function handleSelectChange(name: string) {
+    return function handleCustomChange(name: string) {
         return (value: string | null) => {
             formDataSetter((prevData) => ({
                 ...prevData,
