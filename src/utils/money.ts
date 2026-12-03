@@ -12,18 +12,11 @@ export function getCurrencySymbol(currency: string | undefined) {
         .find((part) => part.type === "currency")?.value;
 }
 
-export function formatMoney(value: number | string): string {
-    let normalizedValue: number;
+export function formatMoney(value: number) {
+    const formatter = new Intl.NumberFormat("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
 
-    if (value === 0) {
-        return "";
-    }
-
-    if (typeof value === "string") {
-        normalizedValue = parseFloat(value.replace(",", "."));
-    } else {
-        normalizedValue = value;
-    }
-
-    return (normalizedValue / 100).toString().replace(".", ",");
+    return formatter.format(value / 100);
 }
