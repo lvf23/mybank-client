@@ -46,7 +46,7 @@ interface ExpensesDialogProps {
     data: ExpenseFormData;
     onOpenChange: (open: boolean) => void;
     onConfirm: (expenseFormData: ExpenseFormData) => void;
-    clearData: () => void;
+    clearData: () => ExpenseFormData;
 }
 
 export default function ExpensesDialog({
