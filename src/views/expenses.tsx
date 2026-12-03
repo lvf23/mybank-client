@@ -11,13 +11,30 @@ import { useState } from "react";
 
 import { type DialogMode } from "@/types/dialog-mode";
 
+function getInitialExpenseFormData(): ExpenseFormData {
+    return {
+        name: "",
+        type: "",
+        amount: 0,
+    };
+}
+
 export default function Expenses() {
     const [expensesDialogOpen, setExpensesDialogOpen] = useState(false);
     const [expensesDialogMode, setExpensesDialogMode] =
         useState<DialogMode>("add");
+    const [expensesDialogData, setExpensesDialogData] =
+        useState<ExpenseFormData>(getInitialExpenseFormData());
 
-    const openExpensesDialog = (mode: DialogMode) => {
+    const [expensesDialogKey, setExpensesDialogKey] = useState(0);
+
+    const openExpensesDialog = (mode: DialogMode, data: ExpenseFormData) => {
+        setExpensesDialogKey((prevKey) =>
+            prevKey >= Number.MAX_SAFE_INTEGER ? 0 : prevKey + 1
+        );
+
         setExpensesDialogMode(mode);
+        setExpensesDialogData(data);
         setExpensesDialogOpen(true);
     };
 
@@ -29,7 +46,11 @@ export default function Expenses() {
         <div className="expenses-view">
             <PageHeader>
                 <h1>Expenses</h1>
-                <Button onClick={() => openExpensesDialog("add")}>
+                <Button
+                    onClick={() =>
+                        openExpensesDialog("add", getInitialExpenseFormData())
+                    }
+                >
                     <IconPlus />
                     Add Expense
                 </Button>
@@ -37,8 +58,10 @@ export default function Expenses() {
             <div>
                 <p>No expenses found.</p>
                 <ExpensesDialog
+                    key={expensesDialogKey}
                     mode={expensesDialogMode}
                     open={expensesDialogOpen}
+                    data={expensesDialogData}
                     onOpenChange={setExpensesDialogOpen}
                     onConfirm={handleOnConfirm}
                 />

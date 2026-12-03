@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +36,7 @@ import MoneyInput from "@/components/form/money-input";
 interface ExpensesDialogProps {
     open: boolean;
     mode: DialogMode;
+    data: ExpenseFormData;
     onOpenChange: (open: boolean) => void;
     onConfirm: (expenseFormData: ExpenseFormData) => void;
 }
@@ -45,12 +46,9 @@ export default function ExpensesDialog({
     mode,
     onOpenChange,
     onConfirm,
+    data,
 }: ExpensesDialogProps) {
-    const [formData, setFormData] = useState<ExpenseFormData>({
-        name: "",
-        type: "",
-        amount: 0,
-    });
+    const [formData, setFormData] = useState<ExpenseFormData>(data);
 
     const handleInputChange =
         createInputChangeHandler<ExpenseFormData>(setFormData);
@@ -73,6 +71,10 @@ export default function ExpensesDialog({
         onConfirm(formData);
         onOpenChange(false);
     }
+
+    useEffect(() => {
+        setFormData(data);
+    }, [data]);
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
