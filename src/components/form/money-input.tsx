@@ -9,7 +9,7 @@ import {
 
 import { getCurrencySymbol, formatMoney } from "@/utils/money";
 
-interface CurrencyInputProps {
+interface MoneyInputProps {
     id?: string;
     name: string;
     value: number;
@@ -18,14 +18,14 @@ interface CurrencyInputProps {
     onChange: (value: string) => void;
 }
 
-export default function CurrencyInput({
+export default function MoneyInput({
     id,
     name,
     placeholder,
     value,
     currency,
     onChange,
-}: CurrencyInputProps) {
+}: MoneyInputProps) {
     const [controlledValue, setControlledValue] = useState(value);
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {

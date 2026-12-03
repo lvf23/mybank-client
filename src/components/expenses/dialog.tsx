@@ -31,7 +31,7 @@ import {
     createCustomChangeHandler,
 } from "@/utils/form-handlers";
 
-import CurrencyInput from "@/components/form/currency-input";
+import MoneyInput from "@/components/form/money-input";
 
 interface ExpensesDialogProps {
     open: boolean;
@@ -112,7 +112,7 @@ export default function ExpensesDialog({
                         </Field>
                         <Field>
                             <Label htmlFor="expense-amount">Amount</Label>
-                            <CurrencyInput
+                            <MoneyInput
                                 id="expense-amount"
                                 name="amount"
                                 value={formData.amount}
