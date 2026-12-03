@@ -14,6 +14,7 @@ import {
 import {
     Field,
     FieldGroup,
+    FieldLabel,
     FieldTitle,
     FieldContent,
 } from "@/components/ui/field";
@@ -138,12 +139,14 @@ export default function ExpensesDialog({
                         </Field>
                     </FieldGroup>
                     <DialogFooter className="expenses-dialog-footer">
-                        <Field orientation="horizontal">
-                            <Checkbox id="reuse-form" />
-                            <FieldContent>
-                                <FieldTitle>Reuse form</FieldTitle>
-                            </FieldContent>
-                        </Field>
+                        <FieldLabel>
+                            <Field orientation="horizontal">
+                                <Checkbox id="reuse-form" />
+                                <FieldContent>
+                                    <FieldTitle>Reuse form</FieldTitle>
+                                </FieldContent>
+                            </Field>
+                        </FieldLabel>
 
                         <DialogClose
                             render={<Button variant="outline">Cancel</Button>}
