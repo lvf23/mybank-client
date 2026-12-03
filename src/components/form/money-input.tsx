@@ -16,6 +16,8 @@ interface MoneyInputProps {
     currency?: string;
     placeholder?: string;
     onChange: (value: number) => void;
+    min?: number;
+    max?: number;
 }
 
 export default function MoneyInput({
@@ -24,9 +26,14 @@ export default function MoneyInput({
     placeholder,
     value,
     currency,
+    min,
+    max,
     onChange,
 }: MoneyInputProps) {
     const [rawValue, setRawValue] = useState(value);
+
+    const defaultMin = 0;
+    const defaultMax = Number.MAX_SAFE_INTEGER;
 
     const currencySymbol = getCurrencySymbol(currency);
 
@@ -35,6 +42,14 @@ export default function MoneyInput({
     function handleChange(event: ChangeEvent<HTMLInputElement>) {
         const newValue = event.target.value;
         const parsedValue = parseMoney(newValue);
+
+        if (
+            parsedValue < (min ?? defaultMin) ||
+            parsedValue > (max ?? defaultMax)
+        ) {
+            return;
+        }
+
         setRawValue(parsedValue);
         onChange(parsedValue);
     }
