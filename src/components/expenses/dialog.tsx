@@ -28,8 +28,10 @@ import { type ExpenseFormData } from "@/types/form-data/expense";
 
 import {
     createInputChangeHandler,
-    createSelectChangeHandler,
+    createCustomChangeHandler,
 } from "@/utils/form-handlers";
+
+import CurrencyInput from "@/components/form/currency-input";
 
 interface ExpensesDialogProps {
     open: boolean;
@@ -45,13 +47,14 @@ export default function ExpensesDialog({
     const [formData, setFormData] = useState<ExpenseFormData>({
         name: "",
         type: "",
+        amount: 0,
     });
 
     const handleInputChange =
         createInputChangeHandler<ExpenseFormData>(setFormData);
 
-    const handleSelectChange =
-        createSelectChangeHandler<ExpenseFormData>(setFormData);
+    const handleCustomChange =
+        createCustomChangeHandler<ExpenseFormData>(setFormData);
 
     const expenseTypesItems = [
         { label: "Daily", value: "daily" },
@@ -88,7 +91,7 @@ export default function ExpensesDialog({
                             <Select
                                 items={expenseTypesItems}
                                 value={formData.type}
-                                onValueChange={handleSelectChange("type")}
+                                onValueChange={handleCustomChange("type")}
                             >
                                 <SelectTrigger className="w-[180px]">
                                     <SelectValue placeholder="Select expense type" />
@@ -107,12 +110,22 @@ export default function ExpensesDialog({
                                 </SelectContent>
                             </Select>
                         </Field>
+                        <Field>
+                            <Label htmlFor="expense-amount">Amount</Label>
+                            <CurrencyInput
+                                id="expense-amount"
+                                name="amount"
+                                value={formData.amount}
+                                currency="BRL"
+                                onChange={handleCustomChange("amount")}
+                            />
+                        </Field>
                     </FieldGroup>
                     <DialogFooter>
                         <DialogClose
                             render={<Button variant="outline">Cancel</Button>}
                         />
-                        <Button type="submit">Save changes</Button>
+                        <Button type="submit">Confirm</Button>
                     </DialogFooter>
                 </DialogContent>
             </form>
