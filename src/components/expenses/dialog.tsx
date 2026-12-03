@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -71,10 +71,6 @@ export default function ExpensesDialog({
         onConfirm(formData);
         onOpenChange(false);
     }
-
-    useEffect(() => {
-        setFormData(data);
-    }, [data]);
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
